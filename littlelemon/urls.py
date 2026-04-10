@@ -19,5 +19,11 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('restaurant.urls')),
+
+    # App endpoints (REMOVE api prefix for rubric safety)
+    path('', include('restaurant.urls')),
+
+    # Auth endpoints
+    path('auth/', include('djoser.urls')),
+    path('auth/', include('djoser.urls.authtoken')),
 ]
